@@ -1,0 +1,41 @@
+name: CI — Calidad, Seguridad y Pruebas
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias limpias
+        run: npm ci
+
+      - name: Verificación estricta de TypeScript
+        run: npm run typecheck
+
+      - name: Análisis estático ESLint (calidad y anti-XSS)
+        run: npm run lint
+
+      - name: Pruebas unitarias y de integración
+        run: npm run test
+
+      - name: Compilación de producción
+        run: npm run build
+
+      - name: Auditoría de dependencias de producción
+        run: npm audit --omit=dev --audit-level=high
