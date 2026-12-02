@@ -2,6 +2,33 @@
 
 Plataforma web modular en **HTML5 semántico + TypeScript estricto + CSS modular** para la gestión integral del ciclo *Procure-to-Pay* (solicitudes, órdenes de compra, aprobaciones, pagos, remisiones) e Inventario de Activos TIC (*ITAM*: ciclo de vida, centros de costos, garantías, depreciación lineal, mantenimientos y actas PDF/Excel).
 
+## Demo en vivo (GitHub Pages)
+
+- **URL pública:** https://dsan-ai.github.io/solicitud_tic/
+
+La versión publicada en GitHub Pages se compila en modo local (`VITE_DATA_ADAPTER=local`): todos los datos de demostración se inicializan y persisten de forma aislada en el `localStorage` del navegador de cada persona que prueba la plataforma.
+
+## Guía rápida para probadores
+
+### 1. Portal público (`#/` y `#/consultar`)
+
+- **Radicar solicitud (`#/`):** asistente de 4 pasos para solicitudes de producto/equipo o servicio TIC con generación automática de código y PIN de consulta.
+- **Consultar estado (`#/consultar`):** seguimiento público sin exposición de datos sensibles usando código y PIN:
+  - `SOL-DEMO001` — PIN: `4821`
+  - `SOL-DEMO002` — PIN: `7394`
+
+### 2. Acceso interno (`#/login`)
+
+En `#/login` la plataforma muestra directamente la tabla de cuentas demo con el botón **Usar cuenta** para probar cada rol RBAC:
+
+| Rol | Correo | Clave Demo |
+| --- | --- | --- |
+| `admin` | `admin.demo@ejemplo.local` | `DemoAdmin#2026` |
+| `compras` | `compras.demo@ejemplo.local` | `DemoCompras#2026` |
+| `soporte_tic` | `soporte.demo@ejemplo.local` | `DemoSoporte#2026` |
+| `aprobador` | `aprobador.demo@ejemplo.local` | `DemoAproba#2026` |
+| `consulta` | `consulta.demo@ejemplo.local` | `DemoConsulta#2026` |
+
 ## Arquitectura y separación de responsabilidades
 
 El proyecto sigue **Arquitectura Hexagonal (Puertos y Adaptadores)** para desacoplar la lógica de negocio del motor de persistencia:
@@ -36,7 +63,7 @@ npm run build       # Compilación de producción en dist/
 ## Migración a Supabase / PostgreSQL
 
 1. Crea un proyecto gratuito en Supabase (o levanta entorno local con `supabase start`).
-2. Ejecuta en orden los archivos SQL de `database/migrations/001_*.sql` a `006_*.sql`.
+2. Ejecuta en orden los archivos SQL de `database/migrations/001_*.sql` a `010_*.sql`.
 3. Crea los usuarios del personal TIC en **Supabase Auth** y asigna su `role_id` en `public.user_profiles`.
 4. Copia `.env.example` a `.env` y configura:
    ```env
